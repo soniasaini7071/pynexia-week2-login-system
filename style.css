@@ -1,0 +1,281 @@
+/* 1. Universal Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 3. Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #263238;
+    line-height: 1.6;
+}
+
+/* 4. Header */
+header {
+    background-color: #172554;
+    padding: 18px 6%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* 5. Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #38bdf8;
+}
+
+/* 6. Common Section */
+section {
+    padding: 75px 10%;
+    scroll-margin-top: 85px;
+}
+
+section h2 {
+    color: #172554;
+    font-size: 32px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* 7. Home Section */
+#home {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #dbeafe, #eff6ff);
+}
+
+.home-content {
+    max-width: 700px;
+}
+
+.welcome {
+    color: #2563eb;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#home h1 {
+    font-size: 48px;
+    margin: 12px 0;
+    color: #172554;
+}
+
+#home h1 span {
+    color: #2563eb;
+}
+
+#home h2 {
+    text-align: left;
+    color: #2563eb;
+    margin-bottom: 15px;
+}
+
+#home p {
+    margin-bottom: 22px;
+}
+
+/* 8. Buttons */
+.btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #172554;
+    transform: translateY(-3px);
+}
+
+/* 9. About */
+#about {
+    background-color: white;
+}
+
+#about p {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+/* 10. Skills */
+#skills {
+    background-color: #eff6ff;
+}
+
+/* 11. Cards */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+#skills .card {
+    text-align: center;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* 12. Education */
+#education {
+    background-color: white;
+}
+
+/* 13. Experience */
+#experience {
+    background-color: #eff6ff;
+}
+
+/* 14. Projects */
+#projects {
+    background-color: white;
+}
+
+/* 15. Achievements */
+#achievements {
+    background-color: #eff6ff;
+}
+
+/* 16. Contact Form */
+#contact {
+    background-color: white;
+}
+
+form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #2563eb;
+    border-color: transparent;
+}
+
+#formMessage {
+    font-weight: bold;
+}
+
+/* 17. Footer */
+footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* 18. Responsive Design - Tablet */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    #home h1 {
+        font-size: 36px;
+    }
+}
+
+/* 19. Responsive Design - Mobile */
+@media (max-width: 480px) {
+    nav ul {
+        gap: 9px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    #home h1 {
+        font-size: 29px;
+    }
+
+    section h2 {
+        font-size: 26px;
+    }
+}
