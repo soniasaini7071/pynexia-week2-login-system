@@ -1,42 +1,86 @@
 
-// 1. Select Contact Form
-const contactForm = document.getElementById("contactForm");
+const loginForm = document.getElementById("loginForm");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+const strengthBar = document.getElementById("strengthBar");
+const strengthText = document.getElementById("strengthText");
+const message = document.getElementById("message");
 
-// 2. Select Form Message
-const formMessage = document.getElementById("formMessage");
-
-// 3. Form Submit Event
-contactForm.addEventListener("submit", function(event) {
-
-    // Stop page reload
-    event.preventDefault();
-
-    // 4. Get Input Values
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    // 5. Check Empty Fields
-    if (name === "" || email === "" || message === "") {
-        formMessage.textContent = "Please fill all fields.";
-        formMessage.style.color = "red";
-        return;
-    }
-
-    // 6. Check Email Format
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-        formMessage.textContent = "Please enter a valid email.";
-        formMessage.style.color = "red";
-        return;
-    }
-
-    // 7. Success Message
-    formMessage.textContent = "Thank you! Form validation successful.";
-    formMessage.style.color = "green";
-
-    // 8. Reset Form
-    contactForm.reset();
-
+// Show and hide password
+togglePassword.addEventListener("click", function () {
+  if (password.type === "password") {
+    password.type = "text";
+    togglePassword.textContent = "Hide";
+  } else {
+    password.type = "password";
+    togglePassword.textContent = "Show";
+  }
 });
+
+// Password strength checker
+password.addEventListener("input", function () {
+  const value = password.value;
+  let strength = 0;
+
+  if (value.length >= 8) strength++;
+  if (/[A-Z]/.test(value)) strength++;
+  if (/[0-9]/.test(value)) strength++;
+  if (/[^A-Za-z0-9]/.test(value)) strength++;
+
+  if (value.length === 0) {
+    strengthBar.style.width = "0";
+    strengthText.textContent = "";
+  } else if (strength <= 1) {
+    strengthBar.style.width = "25%";
+    strengthBar.style.background = "red";
+    strengthText.textContent = "Weak Password";
+  } else if (strength <= 3) {
+    strengthBar.style.width = "60%";
+    strengthBar.style.background = "orange";
+    strengthText.textContent = "Medium Password";
+  } else {
+    strengthBar.style.width = "100%";
+    strengthBar.style.background = "green";
+    strengthText.textContent = "Strong Password";
+  }
+});
+
+// Login form validation
+loginForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const emailValue = email.value.trim();
+  const passwordValue = password.value;
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document.getElementById("emailError").textContent = "";
+  document.getElementById("passwordError").textContent = "";
+  message.textContent = "";
+
+  if (!emailPattern.test(emailValue)) {
+    document.getElementById("emailError").textContent =
+      "Please enter a valid email address.";
+    return;
+  }
+
+  if (passwordValue.length < 8) {
+    document.getElementById("passwordError").textContent =
+      "Password must contain at least 8 characters.";
+    return;
+  }
+
+  sessionStorage.setItem("loggedIn", "true");
+  sessionStorage.setItem("userEmail", emailValue);
+
+  message.style.color = "green";
+  message.textContent = "Login Successful! Welcome " + emailValue;
+});
+
+// Restore session
+if (sessionStorage.getItem("loggedIn") === "true") {
+  message.style.color = "green";
+  message.textContent =
+    "Welcome back " + sessionStorage.getItem("userEmail");
+}
